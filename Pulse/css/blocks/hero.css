@@ -1,0 +1,164 @@
+.hero {
+	padding-top: 76px;
+}
+
+.hero__slogans {
+	position: relative;
+	font-family: var(--font-family);
+	font-weight: 600;
+}
+
+.hero__slogan {
+	display: block;
+	font-size: 198px;
+	line-height: 98%;
+	color: #fff;
+	max-width: 1073px;
+	margin-left: -10px;
+}
+
+.hero__slogan-shadow {
+	display: block;
+	position: absolute;
+	right: -20px;
+	top: 50px;
+	z-index: var(--layer-negative);
+
+	max-width: 1143px;
+	-webkit-text-stroke: 1px var(--accent-grey);
+	color: transparent;
+	line-height: 98%;
+	font-size: 397px;
+}
+
+.hero__image-wrapper {
+	position: relative;
+}
+
+.hero__icon {
+	position: absolute;
+	z-index: var(--layer-2);
+	top: -100px;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.hero__image {
+	position: relative;
+	z-index: var(--layer--1);
+	margin-top: -50px;
+}
+
+.hero__cards {
+	display: flex;
+	justify-content: space-between;
+	gap: 2px;
+}
+
+.hero__card-link:hover {
+	animation: move_from_up 1s ease-out forwards;
+}
+
+.hero__card-link:hover .card__title {
+	color: var(--bg-color);
+}
+
+.hero__card-link:hover .card__text {
+	animation:
+		move_from_down 0.8s forwards,
+		change_color 1s forwards;
+}
+
+.hero__card-link:hover .card__arrow {
+	animation: moving_left_to_right 1s infinite linear;
+	filter: invert(1);
+}
+
+@keyframes move_from_up {
+	0% {
+		transform: translateY(-20%);
+	}
+
+	50% {
+		background-color: var(--bg-color);
+		color: white;
+	}
+
+	100% {
+		background-color: var(--bg-color);
+		transform: translateX(0);
+	}
+}
+
+@keyframes change_color {
+	0%,
+	30%,
+	100% {
+		color: var(--accent-color);
+	}
+}
+
+@keyframes move_from_down {
+	from {
+		transform: translateY(0);
+	}
+
+	to {
+		transform: translateY(80px);
+	}
+}
+
+@keyframes moving_left_to_right {
+	0% {
+		transform: translateX(0);
+	}
+	50% {
+		transform: translateX(-20px);
+	}
+
+	100% {
+		transform: translateX(0);
+	}
+}
+
+.hero__card {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+
+	width: calc(100% / 3);
+	padding: 56px;
+	height: 396px;
+
+	background: var(--bg-color-second);
+}
+
+.card__title {
+	font-family: var(--second-family);
+	font-weight: 600;
+	font-size: 20px;
+	letter-spacing: 0.2em;
+	color: var(--accent-color);
+}
+
+.card__text {
+	font-family: var(--font-family);
+	font-weight: 600;
+	font-size: 42px;
+	color: #141414;
+}
+
+.hero__card-bottom {
+	display: flex;
+	justify-content: space-between;
+}
+
+.card__link-text {
+	font-family: var(--second-family);
+	font-weight: 700;
+	font-size: 16px;
+	line-height: 144%;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--bg-color);
+}
