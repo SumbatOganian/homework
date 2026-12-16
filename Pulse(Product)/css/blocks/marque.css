@@ -1,0 +1,60 @@
+.marquee {
+	width: 100%;
+	/* gap: 116px; */
+	background: var(--bg-color-second);
+	overflow: hidden;
+	padding-block: clamp(0.875rem, 0.318rem + 2.378vi, 2.25rem); /*36px - 14px 1300 - 375*/
+}
+
+.marquee__wrapper {
+	display: flex;
+	width: max-content;
+	animation: ticker 20s linear infinite;
+}
+
+.sports__list {
+	display: flex;
+	flex-wrap: nowrap;
+	flex-shrink: 0;
+	gap: 34px;
+
+	margin: 0;
+	padding-left: 0;
+	padding-right: 34px;
+	list-style: none;
+
+	/* min-width: 100vw; */
+
+	font-family: var(--font-family);
+	font-weight: 400;
+	font-size: clamp(1.875rem, 0.101rem + 7.568vi, 6.25rem); /* (100px - 30px) (1300px - 375px)*/
+	color: var(--text-color-black);
+	white-space: nowrap;
+	text-align: center;
+}
+
+
+@keyframes ticker {
+	0% {
+		transform: translateX(0);
+	}
+	100% {
+		transform: translateX(-20%);
+	}
+}
+
+.sports__list-item {
+	display: flex;
+	align-items: center;
+}
+
+.sports__list-item::before {
+	content: "";
+	display: inline-block;
+	background-color: var(--accent-color);
+	width: 14px;
+	height: 14px;
+	border-radius: 50px;
+	margin-right: 34px;
+
+}
